@@ -33,3 +33,7 @@ export const leaderboardStore: LeaderboardStore = {
     return [...set];
   },
 };
+
+export async function achievementsForPlayer(name: string): Promise<AchievementId[]> {
+  return leaderboardStore.achievementsFor(name);
+}
