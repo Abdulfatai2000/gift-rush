@@ -14,3 +14,17 @@ export function chooseKind(mode: Mode, elapsedSeconds: number, rand: () => numbe
   if (roll < 0.012 + cfg.hazardRate + ramp + 0.07) return POWERUPS[Math.floor(rand() * POWERUPS.length)];
   return GOOD[Math.floor(rand() * GOOD.length)];
 }
+
+import type { FallingItem } from '../types';
+
+export function createItem(id: number, mode: Mode, elapsedSeconds: number, rand: () => number, speedScale: number): FallingItem {
+  const kind = chooseKind(mode, elapsedSeconds, rand);
+  const goldenBoost = kind === 'golden' ? 1.7 : 1;
+  return {
+    id, kind,
+    x: 6 + rand() * 88, y: -6,
+    vx: (rand() - 0.5) * 10,
+    vy: MODE_CONFIG[mode].baseSpeed * speedScale * goldenBoost * (0.85 + rand() * 0.4),
+    rotation: (rand() - 0.5) * 40,
+  };
+}
