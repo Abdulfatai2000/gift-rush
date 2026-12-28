@@ -1,0 +1,10 @@
+import assert from 'node:assert';
+import { levelForElapsed, speedScaleForElapsed } from '../src/lib/engine/levels.ts';
+import { windAt } from '../src/lib/engine/wind.ts';
+assert.equal(levelForElapsed(0), 1);
+assert.equal(levelForElapsed(16), 2);
+assert.equal(levelForElapsed(59), 4);
+assert.ok(speedScaleForElapsed(30) > speedScaleForElapsed(0));
+assert.equal(windAt(5).direction, 0);
+assert.notEqual(windAt(13).direction, 0);
+console.log('levels ok');

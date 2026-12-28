@@ -1,0 +1,12 @@
+import assert from 'node:assert';
+import { validateScore } from '../src/lib/engine/validation.ts';
+import { rankOf, topTen } from '../src/lib/leaderboard/rank.ts';
+assert.equal(validateScore({ name: '', score: 10, mode: 'normal' }), null);
+assert.equal(validateScore({ name: 'A', score: 99999, mode: 'normal' }), null);
+assert.equal(validateScore({ name: 'A', score: 10, mode: 'nope' }), null);
+assert.deepEqual(validateScore({ name: ' A ', score: 10.9, mode: 'chaos', achievements: ['survivor', 'bogus'] }), { name: 'A', score: 10, mode: 'chaos', achievements: ['survivor'] });
+const entries = Array.from({ length: 15 }, (_, i) => ({ name: `P${i}`, score: i * 10, mode: 'normal', achievements: [], createdAt: '' }));
+assert.equal(topTen(entries).length, 10);
+assert.equal(topTen(entries)[0].score, 140);
+assert.equal(rankOf(entries, 135), 2);
+console.log('validation ok');
